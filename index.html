@@ -219,7 +219,7 @@
   }
 
   /* 侧边目录 */
-  #toc-sidebar {
+  #toc-sidebar, #toc-sidebar-ms {
     position: fixed;
     left: 0; top: var(--nav-h); bottom: 0;
     width: var(--sidebar-w);
@@ -231,7 +231,7 @@
     transition: transform 0.3s ease;
   }
 
-  #toc-sidebar h3 {
+  #toc-sidebar h3, #toc-sidebar-ms h3 {
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--accent);
@@ -252,7 +252,7 @@
   .toc-l1:first-child { padding-top: 0; }
 
   /* 二级目录链接 */
-  #toc-sidebar nav a {
+  #toc-sidebar nav a, #toc-sidebar-ms nav a {
     display: block;
     color: var(--text-muted);
     text-decoration: none;
@@ -267,14 +267,16 @@
   }
 
   #toc-sidebar nav a:hover,
-  #toc-sidebar nav a.active {
+  #toc-sidebar nav a.active,
+  #toc-sidebar-ms nav a:hover,
+  #toc-sidebar-ms nav a.active {
     color: var(--text);
     background: rgba(212,165,116,0.08);
     border-left-color: var(--accent);
   }
 
   /* 阅读区 */
-  #reading-area {
+  #reading-area, #reading-area-ms {
     margin-left: var(--sidebar-w);
     max-width: 680px;
     padding: 1rem 1.5rem 6rem;
@@ -340,7 +342,7 @@
   }
   .toc-overlay.show { display: block; }
 
-  #toc-toggle {
+  #toc-toggle, #toc-toggle-ms {
     display: none;
     position: fixed;
     bottom: 1.5rem; left: 1.5rem;
@@ -611,14 +613,14 @@
     #top-nav .brand { margin-right: 0.75rem; font-size: 0.9rem; }
     #top-nav .nav-tab { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
 
-    #toc-sidebar {
+    #toc-sidebar, #toc-sidebar-ms {
       transform: translateX(-100%);
       box-shadow: 4px 0 24px rgba(0,0,0,0.5);
       z-index: 45;
     }
-    #toc-sidebar.open { transform: translateX(0); }
-    #toc-toggle { display: flex; align-items: center; justify-content: center; }
-    #reading-area { margin-left: 0; padding: 0.5rem 0.5rem 5rem; }
+    #toc-sidebar.open, #toc-sidebar-ms.open { transform: translateX(0); }
+    #toc-toggle, #toc-toggle-ms { display: flex; align-items: center; justify-content: center; }
+    #reading-area, #reading-area-ms { margin-left: 0; padding: 0.5rem 0.5rem 5rem; }
     #main { padding: 1rem 1rem 6rem; }
     .chapter-title { font-size: 1.5rem; }
     body { font-size: 16px; }
@@ -653,8 +655,9 @@
       如需新增页签，在此添加 <button> 并在 #main 中添加对应 .panel
     -->
     <button class="nav-tab active" data-panel="panel-works"   >小作文合集</button>
-    <button class="nav-tab"        data-panel="panel-setting" >设定资料库</button>
-    <button class="nav-tab"        data-panel="panel-gallery" >图像资料</button>
+    <button class="nav-tab"        data-panel="panel-mainstory">主线剧情</button>
+    <button class="nav-tab"        data-panel="panel-setting"  >设定资料库</button>
+    <button class="nav-tab"        data-panel="panel-gallery"  >图像资料</button>
   </div>
   <button id="mobile-menu-btn" aria-label="更多">⋯</button>
 </nav>
@@ -938,6 +941,140 @@
 
 
   <!-- ==========================================================
+      面板：主线剧情
+      ==========================================================
+      结构同小作文合集：侧边目录 + 阅读区
+      ========================================================== -->
+  <div class="panel" id="panel-mainstory">
+
+    <aside id="toc-sidebar-ms">
+      <h3>目录</h3>
+      <nav id="toc-nav-ms">
+        <span class="toc-l1">主线剧情</span>
+        <a href="#stars-beginning">星芒之始</a>
+        <a href="#underdark-rescue">幽暗营救</a>
+        <a href="#sea-breeze-glowbees">海风与荧蜂</a>
+        <a href="#arena-and-oak">斗技场与橡木</a>
+        <a href="#hills-old-home">丘陵旧居</a>
+        <a href="#lagel-and-docks">遗产与码头</a>
+        <a href="#haunted-and-faceless">鬼屋与无面之神</a>
+        <a href="#battle-and-rebirth">决战与新生</a>
+      </nav>
+    </aside>
+
+    <div class="toc-overlay" id="toc-overlay-ms"></div>
+    <button id="toc-toggle-ms" aria-label="目录">☰</button>
+
+    <div id="reading-area-ms">
+
+      <!-- ========== 主线剧情 · 第一章：星芒之始 ========== -->
+      <article class="chapter" id="stars-beginning">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 一</div>
+          <h1 class="chapter-title">星芒之始</h1>
+        </header>
+
+        <p>在无冬城发展初期，星芒学院组建委员会的传奇法师们决意建立一座无种族壁垒、包容多元魔法的研习之地。半精灵传奇法师伊利·库尔负责学院选址，却因需与委员会同僚召开全天学术研讨，无法亲自远行。冒险者作为她招募的勇士，独自前往无冬森林、剑海岸崖边、山脉河谷三处候选地，完成星力勘测、安全探查与势力交涉。</p>
+
+        <p>经历各种波折之后，星芒学院初步建成。然而在卡隆的阴谋算计之下，传奇法师伊利·库尔和泰伦·霍恩失去了大部分魔法能力——仅剩下五级法术，唯有在学院法阵内仍可发挥二十级的力量。黑铁矮人氏族或许是看好学院潜力，又或许是被阿加扎尔大法师的"和平谈判"说服，同意搬迁，但人类必须找到火山或地热喷泉帮助他们饲养红龙。</p>
+      </article>
+
+      <!-- ========== 主线剧情 · 第二章：幽暗营救 ========== -->
+      <article class="chapter" id="underdark-rescue">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 二</div>
+          <h1 class="chapter-title">幽暗营救</h1>
+        </header>
+
+        <p>冒险者接受桑德大法师的请求，前往矮人聚集地寻找失联的两位传奇法师。矮人首领格伦识破了十天前那笔根本不存在的深水城订单——在威胁之下，冒险者被迫签订了一份平等的契约。随后他们得知红衣巫师派人前往幽暗地域寻求卓尔精灵的帮助，意外结识了虫语矮人的首领虫栖·洛雯。</p>
+
+        <p>在虫语矮人的帮助下，冒险者顺利进入幽暗地域，卓尔精灵的剿灭小队也尾随而至。经过合力奋战，卓尔精灵溃败而去。整合情报后，冒险者找到了两位传奇法师的所在之处——他们因红巫师的阴谋被困在时间法阵之中。令人意外的是，星芒学院护卫长卡隆也出现在法阵外围。他没有计较契约上的签名，拯救两位传奇法师才是最重要的任务。法阵的弱点已被发现，故事正等待冒险者的抉择。</p>
+      </article>
+
+      <!-- ========== 主线剧情 · 第三章：海风与荧蜂 ========== -->
+      <article class="chapter" id="sea-breeze-glowbees">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 三</div>
+          <h1 class="chapter-title">海风与荧蜂</h1>
+        </header>
+
+        <p>一桩被忽略的奇怪护送任务，落到了两个倒霉的年轻水手身上。虚弱但狡猾的鬼婆把两条无辜的生命当作了恢复的养料。除掉邪魔后，冒险者只能带回部分遗物，并将噩耗告知其中一名水手的妹妹莱雅。这个坚强的人类小姑娘没有崩溃——她要像冒险者们一样，成为可以保护普通人的勇士。</p>
+
+        <p>另一边，虫语矮人洛雯委托冒险者寻找一种会建房子的昆虫。一番搜寻之后，冒险者发现洛雯口中的"昆虫"竟然是蜜蜂。改造渔网后，他们顺利捕捉到了一窝会说话的变异蜜蜂。<span class="char-faziole">法齐奥利</span>舌灿莲花，以画大饼的说服力让蜂后蜜琪儿愿意移居星芒学院。蜜琪儿告诉他们，她的种族是一种快要灭绝的荧蜂族。冒险者另外抓了一窝普通蜜蜂给洛雯完成仪式，换来了十只巨型工蜂，建成了诸星之证试炼场。</p>
+
+        <p>试炼场建成后，蜜琪儿对仅移栽月见草极度不满，要求移栽更多魔法植物。冒险者发现了具有灵智的圣神魔法橡树，以及一座被亡灵法师改造为实验场地的山洞——没有熊，只有不认识的蝎子。阿黛拉不幸被蝎子诅咒，失去了部分生命能量。在答应圣神魔法橡树的要求后，冒险者找到了七株火焰草莓，总算安抚了蜜琪儿的怒火。</p>
+      </article>
+
+      <!-- ========== 主线剧情 · 第四章：斗技场与橡木 ========== -->
+      <article class="chapter" id="arena-and-oak">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 四</div>
+          <h1 class="chapter-title">斗技场与橡木</h1>
+        </header>
+
+        <p>冒险者莫名其妙被骗走了斗技场所有权——营地其他东西尚无大碍，但足够令人恼火。兽人萨卡三兄弟声称被偷了一千金币，那位"窃贼"确实被冒险者见到过。另一方面，艾瑞斯被恐怖的卓尔奴隶贩子抓走。在莱雅米尔斯的帮助下，冒险者成功击败卓尔精灵，但艾瑞斯被诅咒变成了卓尔，两人身受重伤，一段时间内无法回归冒险团队。</p>
+
+        <p>冒险者识破了狡猾兽人兄弟的阴谋，没有被栽赃陷害，帮助城镇巡逻队惩罚了三个好吃懒做的坏家伙。与泰亚墨瑞亚斯道别后，按照嘱托将那位聪明的穷苦人类男孩送进学院——他即将成为学院第一批魔法学生。星芒学院开学在即，聚集起来的人们或许将给这个城镇一个全新的名字。</p>
+
+        <p>橡树移植法阵虽不完美，圣神橡树的主体总算搬迁到了营地。德鲁伊议会用橡木枝条制作了魔法武器作为感谢。冒险者发现了巨大的沙虫，追寻过程中意外挖出精灵王庭分类战争的牺牲者——库尔家族的某位成员，留下了一封遗书和一颗可契约巨大沙虫的水晶球。将遗物交给伊利·库尔后，法师感谢了冒险者所做的一切。顺着指引寻找蛇鳞藤蔓，却意外发现了一伙蛇人正在祭祀邪神。</p>
+      </article>
+
+      <!-- ========== 主线剧情 · 第五章：丘陵旧居 ========== -->
+      <article class="chapter" id="hills-old-home">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 五</div>
+          <h1 class="chapter-title">丘陵旧居</h1>
+        </header>
+
+        <p>冒险者前往贝伦丘陵，帮助药剂师寻找走失学徒蒂德莉·蒙特。有惊无险解决了两头熊的袭击，发现了被杀死的哥布林，却始终未找到蒂德莉。经过两天搜寻，师徒二人竟奇妙地重逢了。</p>
+
+        <p>在泰伦·霍恩的旧居，冒险者展现了自己的智慧，通过了"智慧考验"。泰伦饲养的宠物龙龟冈瓦纳要求冒险者按照遗留的菜谱制作一份相对美味的海洋霸主浓汤。趁着龙龟大快朵颐，冒险者迅速将保险箱通过传送门还给泰伦·霍恩。补充了魔法物品后，冒险者放不下蛇人祭坛对学院的威胁。以艾瑞斯为卧底，将蛇人祭祀骗出祭坛直接击败，彻底解决了蛇人祭坛的隐患。</p>
+      </article>
+
+      <!-- ========== 主线剧情 · 第六章：遗产与码头 ========== -->
+      <article class="chapter" id="lagel-and-docks">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 六</div>
+          <h1 class="chapter-title">遗产与码头</h1>
+        </header>
+
+        <p>拉格尔——遗忘的国度中幸存的冒险者，洛山达的忠诚信徒，参加过永恒王庭之战，收服过海妖，最终老死在老家。不肖子孙无力继承家业变卖了家产。奥帆不知从哪里拿到了拉格尔老宅的地契，委托冒险者去确定老宅中还剩下什么——对他而言，他只要地皮，建筑物拆了卖钱就行。</p>
+
+        <p>冒险者在码头商店街消费了一番，顺带帮助莱雅完成了蔬菜罐的制作。爱丽丝·黑足与埃文斯·黑足也以冒险者为目标，开始愿意为学院出一份力。看似平静的一天过去，未知的风暴或许就在不远的将来。</p>
+
+        <p>工会会馆闹鬼——冒险者解决了鬼屋，但原本崭新的会馆被拆得千疮百孔，山羊角·钢盾血压飙升。事后发现，这批高价收来的木材，竟是凯斯奥帆从南方港口城市的盗墓者手上收来的二手货，有的根本就是棺木。凯斯奥帆被工匠们追打了一整天。</p>
+      </article>
+
+      <!-- ========== 主线剧情 · 第七章：鬼屋与无面之神 ========== -->
+      <article class="chapter" id="haunted-and-faceless">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 七</div>
+          <h1 class="chapter-title">鬼屋与无面之神</h1>
+        </header>
+
+        <p>冒险者试图抓捕逃跑的奸商凯斯奥帆无果，却被路上的奇景吸引陷入困境。被吸取生命能量的卫兵不知遭遇了什么。衣着华丽、满身绷带的人类女性又是谁？无面之神到底是什么，在城市内的企图又是什么？诸多谜团萦绕在冒险者所在的城市上空。</p>
+
+        <p>经过商会讨论，委托学院大法师检定，收缴了一批凯斯奥帆魔法商店里的诅咒商品，提供给学院研究。蒂德莉·蒙特在凯斯奥帆服刑期间，受托协助经营凯斯奥帆魔法商店。随机魔法物品列表更新了，冒险者的抽卡之旅仍可继续。</p>
+      </article>
+
+      <!-- ========== 主线剧情 · 第八章：决战与新生 ========== -->
+      <article class="chapter" id="battle-and-rebirth">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 八</div>
+          <h1 class="chapter-title">决战与新生</h1>
+        </header>
+
+        <p>经历数场恶战之后，冒险者与曾经欺骗了他们的卡隆展开了决战。历经千辛万苦取得胜利，返回学院后，四位大法师依旧存活，但伊利·库尔的右手永久变为了骷髅手臂，泰伦·霍恩则失去了双腿。学院各处满目疮痍，很多冒险者熟悉的人在这场开学典礼中失去了生命。灰矮人们离开了这处是非之地。被安排在半身人营地打工的那个力大无穷的女孩，为了保护半身人兄弟付出了生命。年幼的魔法天才在一位游荡者商人的保护下活了下来。蜜琪儿的女儿依靠天赋藏进树干中才躲过一劫。法师们为了感谢冒险者的付出，特许他们在商业区拥有一家低税赋的商店。</p>
+
+        <p>雯德瑞尔的营救任务圆满结束，诅咒次元袋带来的麻烦暂时未扩大。冒险者从蛇人奴隶主手中营救了一伙来自莫提可沼泽的蜥蜴人。在学院大法师的帮助之下，蜥蜴人迁至学院周边的湿地，建立起新的家园。大祭司萨马多斯曾受制于蛇人奴隶主的暴力，但始终心存希望，认为总有一天可以带领族人重获自由——这一天终于到来。</p>
+
+        <p>经历了这一切，学院百废待兴。魔法花园有待建设，蜥蜴人沼泽营地需要发展，新的冒险故事正在这片土地上静静地等待着下一次起笔。</p>
+      </article>
+    </div><!-- #reading-area-ms -->
+  </div><!-- #panel-mainstory -->
+
+
+  <!-- ==========================================================
       面板二：设定资料库
       ==========================================================
       结构说明：
@@ -972,7 +1109,7 @@
           <div class="meta">
             <span class="placeholder-tag">地点</span><span class="placeholder-tag">雪山小镇</span>
           </div>
-          <p>雪山下的美丽小镇，拥有一望无际的平原和壮丽雪山。冬季滑雪节的举办地。赫尔法在此担任大德鲁伊，法齐奥利曾梦想将这里改成世界级景点。</p>
+          <p>雪山下的美丽小镇，拥有一望无际的平原和壮丽雪山。赫尔法在此担任大德鲁伊，法齐奥利曾梦想将这里改成世界级景点。</p>
         </div>
         <div class="setting-card">
           <h3>费伦</h3>
@@ -1001,27 +1138,30 @@
         <div class="setting-card">
           <h3>赫尔法</h3>
           <div class="meta">
-            <span class="placeholder-tag">PC</span><span class="placeholder-tag">精灵</span><span class="placeholder-tag">德鲁伊</span>
+            <span class="placeholder-tag">PC</span><span class="placeholder-tag">精灵</span><span class="placeholder-tag">德鲁伊</span><span class="placeholder-tag">狼形态</span>
           </div>
-          <p>狼形态的精灵德鲁伊，奥尔蒂塞伊的大德鲁伊，远近闻名的智者。在雪山下度过了漫长岁月。对法齐奥利有着复杂的情感——嘴上嫌弃，手上却停不下薅他头发。</p>
+          <p>狼形态的精灵德鲁伊，奥尔蒂塞伊的大德鲁伊，远近闻名的智者。法齐奥利的童年老大、青梅竹马、人生导师兼死对头，也是他的暗恋对象。在法齐奥利转生为娇小身躯后，觉醒了不得了的开关——热衷于给他编辫子、投喂甜食、戴花环。对男娘/伪娘的好感度属于「大成功」级别。</p>
         </div>
         <div class="setting-card">
           <h3>法齐奥利</h3>
           <div class="meta">
-            <span class="placeholder-tag">PC</span><span class="placeholder-tag">阿斯莫→亡灵→转生</span>
+            <span class="placeholder-tag">PC</span><span class="placeholder-tag">阿斯莫→亡灵→转生</span><span class="placeholder-tag">男娘</span>
           </div>
-          <p>头顶光环的阿斯莫，后天界血脉。曾梦想成为费伦最有钱的商人。后来变成亡灵，又通过转生术变为橙黄头发的娇小身躯。与赫尔法是青梅竹马兼死对头兼暗恋对象。</p>
+          <p>头顶光环的阿斯莫，后天界血脉。舌灿莲花、擅长画大饼的商人，曾夸下海口要做「费伦最有钱的商人」。变成亡灵后又通过转生术化为橙黄头发的娇小身躯——柴犬豆豆眉、纤细小手、软糯声音。嘴上吼着「我是有宏大商业版图的成年男人」，却在赫尔法面前脸红心跳、无力反抗。</p>
         </div>
         <div class="setting-card">
           <h3>桃乐茜</h3>
           <div class="meta">
-            <span class="placeholder-tag">PC</span><span class="placeholder-tag">队友</span>
+            <span class="placeholder-tag">PC</span><span class="placeholder-tag">眼魔项链</span>
           </div>
-          <p>冒险者小队的成员之一。在法齐奥利转生后，与众人一起见证了那场尴尬又欢乐的重逢。</p>
+          <p>冒险者小队的成员之一。持有艾琳娜制作的眼魔项链（限本人同调），可释放银辉长枪或治愈精魂。与艾琳娜之间有羁绊祈愿连接的笔友信纸——「心意无隔、念之所至，字之所达」。在法齐奥利转生后见证了那场尴尬又欢乐的重逢。</p>
         </div>
-        <div class="empty-slot">
-          <div class="icon">🧝</div>
-          待补充：艾瑟莉亚
+        <div class="setting-card">
+          <h3>艾琳娜</h3>
+          <div class="meta">
+            <span class="placeholder-tag">NPC</span><span class="placeholder-tag">施法者</span><span class="placeholder-tag">家族传承</span>
+          </div>
+          <p>高阶魔法师家族出身，制作眼魔项链赠予桃乐茜。拥有以「羁绊祈愿」为引的笔友信纸——灌注微光魔法与草木灵力，书写内容可双向同步。在营救任务中受伤，被冒险者们安全带回。</p>
         </div>
         <div class="empty-slot">
           <div class="icon">⚔️</div>
@@ -1029,12 +1169,11 @@
         </div>
         <div class="empty-slot">
           <div class="icon">👤</div>
-          待补充：艾琳娜
+          待补充：其他 NPC / 反派（卡隆·泽恩、红巫师、凯斯奥帆等）
         </div>
         <div class="empty-slot">
           <div class="icon">👤</div>
-          待补充：其他 NPC / 反派
-        </div>
+          待补充：奥诺莉娜（蜜琪儿契约者）
       </div>
     </section>
 
@@ -1063,10 +1202,6 @@
       <h2>战役时间线</h2>
       <p class="desc">关键事件的发生顺序与日期记录。</p>
       <div class="card-grid">
-        <div class="empty-slot">
-          <div class="icon">📅</div>
-          待补充：奥尔蒂塞伊滑雪节
-        </div>
         <div class="empty-slot">
           <div class="icon">📅</div>
           待补充：法齐奥利变为亡灵
@@ -1098,6 +1233,216 @@
         <div class="empty-slot">
           <div class="icon">📜</div>
           待补充：魂吸玫瑰（魔法物品数据）
+        </div>
+      </div>
+    </section>
+
+    <!-- 区域与地点 -->
+    <section class="setting-section">
+      <h2>区域与地点</h2>
+      <p class="desc">冒险者探访过的关键地点、营地、遗迹与野外区域。</p>
+      <div class="card-grid">
+        <div class="setting-card">
+          <h3>无冬森林 · 剑海岸 · 山脉河谷</h3>
+          <div class="meta">
+            <span class="placeholder-tag">候选地</span><span class="placeholder-tag">学院选址</span>
+          </div>
+          <p>三处学院候选地，各具星力特征。冒险者独自前往完成星力勘测、安全探查与势力交涉，是学院建立的起点。</p>
+        </div>
+        <div class="setting-card">
+          <h3>幽暗地域</h3>
+          <div class="meta">
+            <span class="placeholder-tag">地下世界</span><span class="placeholder-tag">卓尔精灵</span>
+          </div>
+          <p>红衣巫师派人前往此处寻求卓尔精灵帮助。冒险者在虫语矮人协助下深入此地，与卓尔精灵剿灭小队交战，最终找到被困于时间法阵中的两位传奇法师。</p>
+        </div>
+        <div class="setting-card">
+          <h3>虫语矮人营地</h3>
+          <div class="meta">
+            <span class="placeholder-tag">盟友</span><span class="placeholder-tag">矮人分支</span>
+          </div>
+          <p>首领虫栖·洛雯领导的矮人分支族群。居住于幽暗地域入口附近，帮助冒险者深入幽暗地域。洛雯曾委托冒险者寻找建房子的昆虫（蜜蜂），后借出巨型工蜂协助建设诸星之证试炼场。</p>
+        </div>
+        <div class="empty-slot">
+          <div class="icon">🏟️</div>
+          待补充：诸星之证试炼场
+        </div>
+        <div class="setting-card">
+          <h3>贝伦丘陵</h3>
+          <div class="meta">
+            <span class="placeholder-tag">野外</span><span class="placeholder-tag">药剂师任务</span>
+          </div>
+          <p>冒险者前往此地帮助药剂师寻找走失学徒蒂德莉·蒙特。有惊无险解决熊袭击，发现被杀死的哥布林，最终师徒二人奇妙重逢。</p>
+        </div>
+        <div class="setting-card">
+          <h3>蜥蜴人沼泽营地</h3>
+          <div class="meta">
+            <span class="placeholder-tag">盟友</span><span class="placeholder-tag">蜥蜴人</span><span class="placeholder-tag">湿地</span>
+          </div>
+          <p>冒险者从蛇人奴隶主手中营救的莫提可沼泽蜥蜴人的新家园，位于学院周边湿地。大祭司萨马多斯带领族人协助学院城市建设，胜任水手与劳工工作，冒险者可半价雇佣。</p>
+        </div>
+        <div class="empty-slot">
+          <div class="icon">🏠</div>
+          待补充：泰伦·霍恩旧居（龙龟冈瓦纳栖息地）
+        </div>
+        <div class="empty-slot">
+          <div class="icon">⚓</div>
+          待补充：码头商店街 / 冒险者商业区
+        </div>
+      </div>
+    </section>
+
+    <!-- 装备与魔法物品 -->
+    <section class="setting-section">
+      <h2>装备与魔法物品</h2>
+      <p class="desc">战役中出现的特色武器、护甲、奇物与消耗品。</p>
+      <div class="card-grid">
+        <div class="setting-card">
+          <h3>翠锋蜂刃</h3>
+          <div class="meta">
+            <span class="placeholder-tag">双手大剑</span><span class="placeholder-tag">植物金属</span><span class="placeholder-tag">奥诺莉娜</span>
+          </div>
+          <p>星叶金属锻造，剑体纹路如叶脉，泛翡翠光泽。可嵌入「亲卫的守望」双蜂刺，在基础大剑形态与蜂刺融合形态间自由切换。融合后伤害 2d12 挥砍 + 1d8 穿刺，命中+3，兼具侵扰与摔绊词条。</p>
+        </div>
+        <div class="setting-card">
+          <h3>魂息蔷薇</h3>
+          <div class="meta">
+            <span class="placeholder-tag">魔法植物</span><span class="placeholder-tag">寄生</span><span class="placeholder-tag">制箭材料</span>
+          </div>
+          <p>深紫近黑茎秆、墨绿镶紫边叶片、黑红花朵。根系可刺入生物吸收生命能量，接触活体每分钟汲取 1d4 临时生命值。花朵可封存 5d6 能量，用于武器附魔「汲命」或制作魂息箭（穿刺+2d6，流血回复）。</p>
+        </div>
+        <div class="setting-card">
+          <h3>眼魔项链</h3>
+          <div class="meta">
+            <span class="placeholder-tag">奇物</span><span class="placeholder-tag">桃乐茜同调</span><span class="placeholder-tag">艾琳娜制作</span>
+          </div>
+          <p>眼魔能量晶核打磨的宝石项链。每日一次可释放艾琳娜的银辉长枪（120尺线状，3d10+6 力场，DC20 力量豁免）或治愈精魂（三环），与艾琳娜通讯后可补充次数。</p>
+        </div>
+        <div class="setting-card">
+          <h3>亲卫的守望</h3>
+          <div class="meta">
+            <span class="placeholder-tag">标枪/长柄刀</span><span class="placeholder-tag">蜜琪儿遗赠</span>
+          </div>
+          <p>蜜琪儿最后两只亲卫献祭后遗留的尾刺。标枪形态双根齐投（每根 1d8 穿刺，侵扰词条）；长柄刀形态 2d10 挥砍，对邪魔/恶魔视为+2魔法武器，摔绊词条。</p>
+        </div>
+        <div class="setting-card">
+          <h3>闪电法杖</h3>
+          <div class="meta">
+            <span class="placeholder-tag">法杖</span><span class="placeholder-tag">极珍稀</span><span class="placeholder-tag">需施法者同调</span>
+          </div>
+          <p>七颗闪电宝石镶嵌的法杖，用作+1长棍。命中额外造成 1d8 闪电伤害。7 发充能，消耗 1 发施放闪电束（DC15，每多耗 1 发环数+1）。每日黎明恢复 1d6+1 发，充能耗尽时 d20=1 则法杖化为灰烬。</p>
+        </div>
+        <div class="setting-card">
+          <h3>霜铭 Frost Brand</h3>
+          <div class="meta">
+            <span class="placeholder-tag">长剑</span><span class="placeholder-tag">极珍稀</span><span class="placeholder-tag">需同调</span>
+          </div>
+          <p>多用长剑（1d10/1d12），命中额外 1d6 寒冷伤害，持握时火焰抗性。严寒环境中发出 10 尺明亮光照 + 10 尺微光。拔出时可熄灭 30 尺内所有非魔法火焰，每小时一次。</p>
+        </div>
+        <div class="setting-card">
+          <h3>炼金消耗品</h3>
+          <div class="meta">
+            <span class="placeholder-tag">消耗品</span><span class="placeholder-tag">毒药</span><span class="placeholder-tag">药水</span>
+          </div>
+          <p>沉默毒药（沉默附加）、夜影花（消耗一个一环法术位）、驱影酒（240s 黑暗视觉 + 120s 敏捷/智力豁免）、慧眼药水（1分钟智力→19）、巫术药水（回复一个一环法术位）、安眠蕨叶（睡眠毒药）、电盾药水（1分钟闪电抗性）。</p>
+        </div>
+        <div class="setting-card">
+          <h3>亡者诅咒板甲</h3>
+          <div class="meta">
+            <span class="placeholder-tag">重甲</span><span class="placeholder-tag">诅咒物品</span><span class="placeholder-tag">需同调</span>
+          </div>
+          <p>看似常规做工的完整板甲，强制同调。同调后失去原本种族特性，转化为复生者。高等复原术可解除同调，盔甲自行脱落，恢复原种族。苦修者腰带则提供感知+2，但每次感知检定受 1d8 钝击，累计 222 点后强制脱落并解除一项诅咒。</p>
+        </div>
+        <div class="setting-card">
+          <h3>光明使者 Lightbringer</h3>
+          <div class="meta">
+            <span class="placeholder-tag">硬头锤</span><span class="placeholder-tag">+1 武器</span><span class="placeholder-tag">洛山达</span>
+          </div>
+          <p>为晨曦之神洛山达麾下牧师订制的+1 硬头锤，锤头为黄铜旭日造型。持用者可令其如火炬般明亮，散发光耀时对不死生物额外造成 1d6 光耀伤害。</p>
+        </div>
+        <div class="setting-card">
+          <h3>龙之守护 Dragonguard</h3>
+          <div class="meta">
+            <span class="placeholder-tag">胸甲</span><span class="placeholder-tag">+1 护甲</span>
+          </div>
+          <p>有金龙纹样的+1 胸甲，令着装者抵抗龙族吐息攻击时进行的豁免检定具有优势。</p>
+        </div>
+        <div class="setting-card">
+          <h3>蛇人匕首</h3>
+          <div class="meta">
+            <span class="placeholder-tag">匕首</span><span class="placeholder-tag">灵巧</span><span class="placeholder-tag">投掷 30/60</span>
+          </div>
+          <p>灵巧轻型投掷武器，1d8 伤害。命中后形成自爆虚影——d10 双数爆炸，造成 1d10 伤害。</p>
+        </div>
+        <div class="setting-card">
+          <h3>橡木武器系列</h3>
+          <div class="meta">
+            <span class="placeholder-tag">德鲁伊工艺</span><span class="placeholder-tag">魔法武器</span><span class="placeholder-tag">需同调</span>
+          </div>
+          <p>含橡木回旋镖（单手 2d6/双手 2d8，命中后 DC14 力量豁免失败被荆棘束缚）、精灵绊索（投掷 30/60，束缚 + 每回合流失 1d6）、橡木巨剑（双手 2d8，3 枚德鲁伊自然符文，消耗附加 1d8 毒素并回复半伤生命值）。</p>
+        </div>
+        <div class="setting-card">
+          <h3>覆鳞饰物</h3>
+          <div class="meta">
+            <span class="placeholder-tag">奇物</span><span class="placeholder-tag">珍稀</span><span class="placeholder-tag">需同调</span>
+          </div>
+          <p>龙龟冈瓦纳的背部鳞片。同调后 AC+1，免疫魅惑与恐惧。此外 30 尺内所选生物对魅惑/恐惧的豁免具有优势。</p>
+        </div>
+        <div class="setting-card">
+          <h3>珊瑚杯</h3>
+          <div class="meta">
+            <span class="placeholder-tag">奇物</span><span class="placeholder-tag">珍稀</span><span class="placeholder-tag">需同调</span>
+          </div>
+          <p>附赠动作说出命令词，若为空容器则盛满麦芽酒、橄榄油、蜜酒，或一剂火焰吐息药水、高等治疗药水、攀爬药水。每日黎明前限一次。制作的药水 24 小时内不饮用则失效。</p>
+        </div>
+        <div class="setting-card">
+          <h3>贤者印记</h3>
+          <div class="meta">
+            <span class="placeholder-tag">戒指</span><span class="placeholder-tag">珍稀</span><span class="placeholder-tag">需施法者同调</span>
+          </div>
+          <p>刻有精美浮雕的镀金戒指，充满敏锐智慧与远见之力。可消耗动作施放变巨术/缩小术，每次黎明前限一次。</p>
+        </div>
+        <div class="setting-card">
+          <h3>无尽烟壶</h3>
+          <div class="meta">
+            <span class="placeholder-tag">奇物</span><span class="placeholder-tag">非普通</span>
+          </div>
+          <p>重 1 磅的带铅塞黄铜瓶子。拔塞后浓雾涌出，60 尺半径重度遮蔽，每 1 分钟扩大 10 尺至多 120 尺。说出命令语关闭，10 分钟后消散。和风 1 分钟吹散，强风 1 轮吹散。</p>
+        </div>
+        <div class="setting-card">
+          <h3>蜜琪儿的祝福</h3>
+          <div class="meta">
+            <span class="placeholder-tag">奥诺莉娜专属</span><span class="placeholder-tag">祝福</span>
+          </div>
+          <p>蜂后蜜琪儿用最后力量创造的一线生机。每日三次激活，1 分钟内视为三环飞行术（蜂后翅膀）。每日一次发射毒刺：1d10 穿刺 + DC8+力量+熟练的体质豁免，失败受 2d6 毒素伤害（可升级）。</p>
+        </div>
+        <div class="setting-card">
+          <h3>崔弗的链锯</h3>
+          <div class="meta">
+            <span class="placeholder-tag">双手</span><span class="placeholder-tag">骇人武器</span>
+          </div>
+          <p>需消耗一环法术充能，充能一次可用三次。附赠动作开启，首次听到轰鸣的生物 DC12 感知豁免失败恐慌一回合。开启后命中附加 1d12 伤害，共三次。双手巨型，普通命中 2d8。</p>
+        </div>
+        <div class="setting-card">
+          <h3>莱斯特的记事本</h3>
+          <div class="meta">
+            <span class="placeholder-tag">奇物</span><span class="placeholder-tag">改造工具</span>
+          </div>
+          <p>研读后获得特殊能力：每长休一次，耗费两小时和 100gp，将非魔法物品改造为可同调的魔法物品。可随时以动作引爆，5 尺范围 DC 敏捷豁免，失败受 6d8 火焰伤害。改造物品最多持续 24 小时。</p>
+        </div>
+        <div class="setting-card">
+          <h3>审判官的羽毛笔</h3>
+          <div class="meta">
+            <span class="placeholder-tag">奇物</span><span class="placeholder-tag">非普通</span>
+          </div>
+          <p>用这支笔写下某人名字，对方会在 12 秒内产生负罪感。古代铁处女（珍稀奇物，可变大关入类人生物，目盲/耳聋/束缚）、魔法镣铐（非普通，5 分钟穿戴，无法使用 5 环以下魔法，隐匿劣势）、刽子手斩首剑（+1 巨剑，重击+2d6，击杀可见者恐慌）、不死磨刀石（每日一次，10 分钟附魔挥砍武器）。</p>
+        </div>
+        <div class="setting-card">
+          <h3>D&D 日麻规则</h3>
+          <div class="meta">
+            <span class="placeholder-tag">特殊机制</span><span class="placeholder-tag">房规</span>
+          </div>
+          <p>每人 32 血，以赌具进行检定。首次学习时智力检定作为麻将属性值（调整值按 -10/2 计算）。AC=10+麻将调整值，命中=10+麻将调整值+熟练+熟练。牌型含平和、断幺九、九莲宝灯、杠开、立直、小三元、天和、地和等，各具不同命中与伤害修正。</p>
         </div>
       </div>
     </section>
@@ -1184,9 +1529,9 @@
       <!-- 赫尔法 - 精灵形态 -->
       <div class="gallery-item">
         <div class="img-box">
-          <img src="" alt="赫尔法精灵形态" loading="lazy"
+          <img src="https://backup.fukit.cn/autoupload/f/mz3rzcwtUlSMXPzIz5ippY12_FRYNb81z6UPhMWD8iI/20260524/UIjs/1448X1086/d84687c299a9f23416edc2edacf734e2.jpeg" alt="赫尔法精灵形态" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display=''">
-          <span class="img-placeholder">🧝‍♀️</span>
+          <span class="img-placeholder" style="display:none">🧝‍♀️</span>
         </div>
         <div class="caption">
           <span class="label">赫尔法 · 精灵形态</span>
@@ -1194,38 +1539,12 @@
         </div>
       </div>
 
-      <!-- 法齐奥利 - 阿斯莫时期 -->
+      <!-- 法齐奥利 - 转生后（男娘） -->
       <div class="gallery-item">
         <div class="img-box">
-          <img src="" alt="法齐奥利阿斯莫形态" loading="lazy"
+          <img src="https://backup.fukit.cn/autoupload/f/mz3rzcwtUlSMXPzIz5ippY12_FRYNb81z6UPhMWD8iI/20260524/bj0H/1017X1547/978228F31F23529EC39F917688B84A22.jpg" alt="法齐奥利转生后" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display=''">
-          <span class="img-placeholder">😇</span>
-        </div>
-        <div class="caption">
-          <span class="label">法齐奥利 · 阿斯莫（光环）</span>
-          <span class="meta">角色立绘</span>
-        </div>
-      </div>
-
-      <!-- 法齐奥利 - 亡灵时期 -->
-      <div class="gallery-item">
-        <div class="img-box">
-          <img src="" alt="法齐奥利亡灵形态" loading="lazy"
-               onerror="this.style.display='none';this.nextElementSibling.style.display=''">
-          <span class="img-placeholder">💀</span>
-        </div>
-        <div class="caption">
-          <span class="label">法齐奥利 · 亡灵形态</span>
-          <span class="meta">角色立绘</span>
-        </div>
-      </div>
-
-      <!-- 法齐奥利 - 转生后 -->
-      <div class="gallery-item">
-        <div class="img-box">
-          <img src="" alt="法齐奥利转生后" loading="lazy"
-               onerror="this.style.display='none';this.nextElementSibling.style.display=''">
-          <span class="img-placeholder">🌸</span>
+          <span class="img-placeholder" style="display:none">🌸</span>
         </div>
         <div class="caption">
           <span class="label">法齐奥利 · 转生后</span>
@@ -1236,9 +1555,9 @@
       <!-- 桃乐茜 -->
       <div class="gallery-item">
         <div class="img-box">
-          <img src="" alt="桃乐茜" loading="lazy"
+          <img src="https://backup.fukit.cn/autoupload/f/mz3rzcwtUlSMXPzIz5ippY12_FRYNb81z6UPhMWD8iI/20260524/ATmz/1465X1080/a43cc9ccc93026391dc1da3eebfbd7ab.jpeg" alt="桃乐茜" loading="lazy"
                onerror="this.style.display='none';this.nextElementSibling.style.display=''">
-          <span class="img-placeholder">👩‍🦰</span>
+          <span class="img-placeholder" style="display:none">👩‍🦰</span>
         </div>
         <div class="caption">
           <span class="label">桃乐茜</span>
@@ -1374,7 +1693,8 @@
     }
     // 切换到非阅读面板时隐藏进度条
     const bar = document.getElementById('progress-bar');
-    if (panelId !== 'panel-works') {
+    const isReading = panelId === 'panel-works' || panelId === 'panel-mainstory';
+    if (!isReading) {
       bar.style.width = '0%';
     } else {
       updateProgress();
@@ -1399,7 +1719,9 @@
   const progressBar = document.getElementById('progress-bar');
   function updateProgress() {
     const activePanel = document.querySelector('.panel.active');
-    if (!activePanel || activePanel.id !== 'panel-works') return;
+    if (!activePanel) return;
+    const id = activePanel.id;
+    if (id !== 'panel-works' && id !== 'panel-mainstory') return;
     const scrollTop = document.documentElement.scrollTop;
     const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
@@ -1407,20 +1729,39 @@
   }
 
   /* ============================================================
-     目录高亮（小作文面板）
+     目录高亮（小作文 / 主线剧情面板）
      ============================================================ */
-  const navLinks = document.querySelectorAll('#toc-nav a');
   const chapters = document.querySelectorAll('.chapter');
 
+  function getTocNav() {
+    const ap = document.querySelector('.panel.active');
+    if (!ap) return null;
+    return ap.id === 'panel-works' ? document.getElementById('toc-nav')
+         : ap.id === 'panel-mainstory' ? document.getElementById('toc-nav-ms')
+         : null;
+  }
+
+  function getReadingChapters() {
+    const ap = document.querySelector('.panel.active');
+    if (!ap) return [];
+    const area = ap.id === 'panel-works' ? document.getElementById('reading-area')
+              : ap.id === 'panel-mainstory' ? document.getElementById('reading-area-ms')
+              : null;
+    return area ? area.querySelectorAll('.chapter') : [];
+  }
+
   function updateActiveChapter() {
-    const activePanel = document.querySelector('.panel.active');
-    if (!activePanel || activePanel.id !== 'panel-works') return;
+    const tocNav = getTocNav();
+    if (!tocNav) return;
+    const chs = getReadingChapters();
+    if (!chs.length) return;
     let current = null;
-    for (const ch of chapters) {
+    for (const ch of chs) {
       const rect = ch.getBoundingClientRect();
       if (rect.top <= 150) current = ch.id;
     }
-    for (const link of navLinks) {
+    const links = tocNav.querySelectorAll('a');
+    for (const link of links) {
       link.classList.toggle('active', link.getAttribute('href') === '#' + current);
     }
   }
@@ -1454,32 +1795,65 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ============================================================
-     移动端目录抽屉（小作文面板）
+     移动端目录抽屉（小作文 / 主线剧情面板）
      ============================================================ */
-  const tocSidebar = document.getElementById('toc-sidebar');
-  const tocToggle = document.getElementById('toc-toggle');
-  const tocOverlay = document.getElementById('toc-overlay');
+  function getActiveToc() {
+    const ap = document.querySelector('.panel.active');
+    if (!ap) return {};
+    if (ap.id === 'panel-works') return {
+      sidebar: document.getElementById('toc-sidebar'),
+      toggle: document.getElementById('toc-toggle'),
+      overlay: document.getElementById('toc-overlay')
+    };
+    if (ap.id === 'panel-mainstory') return {
+      sidebar: document.getElementById('toc-sidebar-ms'),
+      toggle: document.getElementById('toc-toggle-ms'),
+      overlay: document.getElementById('toc-overlay-ms')
+    };
+    return {};
+  }
 
   function openToc() {
-    tocSidebar.classList.add('open');
-    tocOverlay.classList.add('show');
-    tocToggle.textContent = '✕';
+    const t = getActiveToc();
+    if (!t.sidebar) return;
+    t.sidebar.classList.add('open');
+    t.overlay.classList.add('show');
+    t.toggle.textContent = '✕';
   }
   function closeToc() {
-    tocSidebar.classList.remove('open');
-    tocOverlay.classList.remove('show');
-    tocToggle.textContent = '☰';
+    const t = getActiveToc();
+    if (!t.sidebar) return;
+    t.sidebar.classList.remove('open');
+    t.overlay.classList.remove('show');
+    t.toggle.textContent = '☰';
   }
 
-  tocToggle.addEventListener('click', function() {
-    tocSidebar.classList.contains('open') ? closeToc() : openToc();
+  // 两个面板的 toggle 按钮
+  ['toc-toggle', 'toc-toggle-ms'].forEach(function(id) {
+    const btn = document.getElementById(id);
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const t = getActiveToc();
+        if (!t.sidebar) return;
+        t.sidebar.classList.contains('open') ? closeToc() : openToc();
+      });
+    }
   });
-  tocOverlay.addEventListener('click', closeToc);
-  for (const link of navLinks) {
-    link.addEventListener('click', function() {
-      if (window.innerWidth <= 860) closeToc();
+  // 两个面板的 overlay
+  ['toc-overlay', 'toc-overlay-ms'].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', closeToc);
+  });
+  // 目录链接点击后收起抽屉
+  ['toc-nav', 'toc-nav-ms'].forEach(function(id) {
+    const nav = document.getElementById(id);
+    if (!nav) return;
+    nav.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        if (window.innerWidth <= 860) closeToc();
+      });
     });
-  }
+  });
 
   /* ============================================================
      图片灯箱
@@ -1519,27 +1893,28 @@
       closeToc();
       closeLightbox();
     }
-    // 左右方向键切换章节（仅小作文面板生效）
+    // 左右方向键切换章节（阅读面板生效）
     const activePanel = document.querySelector('.panel.active');
-    if (!activePanel || activePanel.id !== 'panel-works') return;
+    if (!activePanel || (activePanel.id !== 'panel-works' && activePanel.id !== 'panel-mainstory')) return;
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
+    const chs = getReadingChapters();
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      const current = Array.from(chapters).findIndex(function(ch) {
+      const current = Array.from(chs).findIndex(function(ch) {
         return ch.getBoundingClientRect().top > -50;
       });
-      if (current >= 0 && current < chapters.length - 1) {
+      if (current >= 0 && current < chs.length - 1) {
         e.preventDefault();
-        chapters[current + 1].scrollIntoView({ behavior: 'smooth' });
+        chs[current + 1].scrollIntoView({ behavior: 'smooth' });
       }
     }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      const current = Array.from(chapters).findIndex(function(ch) {
+      const current = Array.from(chs).findIndex(function(ch) {
         return ch.getBoundingClientRect().top > -50;
       });
       if (current > 0) {
         e.preventDefault();
-        chapters[current - 1].scrollIntoView({ behavior: 'smooth' });
+        chs[current - 1].scrollIntoView({ behavior: 'smooth' });
       }
     }
   });
