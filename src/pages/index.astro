@@ -1,0 +1,27 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="首页">
+  <div class="card bg-base-100 shadow-xl">
+    <div class="card-body items-center text-center py-16">
+      <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+        💫 星芒学院 · 资料馆
+      </h1>
+      <p class="text-xl text-base-content/70 max-w-2xl mb-8">
+        星芒学院 D&D 战役的文学片段、主线剧情、设定资料与图像画廊。
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="/works" class="btn btn-primary gap-2">
+          <Icon name="material-symbols:auto-stories-outline-rounded" class="w-5 h-5" />
+          <span>小作文合集</span>
+        </a>
+        <a href="/mainstory" class="btn btn-outline gap-2">
+          <Icon name="material-symbols:swords-outline" class="w-5 h-5" />
+          <span>主线剧情</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

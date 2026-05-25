@@ -1,0 +1,57 @@
+# 星芒学院 · 资料馆
+site:
+  tab: 星芒学院
+  title: 💫 星芒学院 · 资料馆
+  description: 星芒学院 D&D 战役资料馆 — 小作文、主线剧情、设定资料、图像画廊
+  language: zh-CN
+  favicon: /favicon.ico
+  theme:
+    light: winter
+    dark: dracula
+    code: github-dark
+  date_format: YYYY-MM-DD
+  blog:
+    pageSize: 20
+  menu:
+    - id: home
+      text: 首页
+      href: /
+      svg: "material-symbols:home-outline-rounded"
+      target: _self
+    - id: works
+      text: 小作文合集
+      href: /works
+      svg: "material-symbols:auto-stories-outline-rounded"
+      target: _self
+    - id: mainstory
+      text: 主线剧情
+      href: /mainstory
+      svg: "material-symbols:swords-outline"
+      target: _self
+    - id: setting
+      text: 设定资料库
+      href: /setting
+      svg: "material-symbols:menu-book-outline-rounded"
+      target: _self
+    - id: gallery
+      text: 图像资料
+      href: /gallery
+      svg: "material-symbols:imagesmode-outline-rounded"
+      target: _self
+
+user:
+  name: WBot-design
+  site: "https://WBot-design.github.io/StarAcad_DND"
+  avatar: /profile.png
+  sidebar:
+    social:
+      - href: "https://github.com/WBot-design/StarAcad_DND"
+        ariaLabel: GitHub
+        title: GitHub
+        svg: "ri:github-line"
+  footer:
+    social:
+      - href: "https://github.com/WBot-design/StarAcad_DND"
+        ariaLabel: GitHub
+        title: GitHub
+        svg: "ri:github-line"

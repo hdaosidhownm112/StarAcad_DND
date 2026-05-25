@@ -1,0 +1,45 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# pagefind
+public/pagefind/
+
+# project-specific
+.agents/
+.claude/
+.claude_副本/
+.playwright-mcp/
+.superpowers/
+AGENTS.md
+CLAUDE.md
+env.sh
+run.sh
+skills-lock.json
+files/DyberPet/
+files/八里湖新区*/
+files/政务公开*/
+files/生成汇总表.py
+*.backup
+北棱特调.md
