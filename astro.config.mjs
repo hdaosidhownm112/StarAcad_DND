@@ -18,8 +18,8 @@ import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://WBot-design.github.io",
-  base: "/StarAcad_DND",
+  site: "https://www.sterne.cc.cd",
+  base: "/",
   output: "static",
   style: {
     scss: {
