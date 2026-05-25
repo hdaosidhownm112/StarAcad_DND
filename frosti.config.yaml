@@ -42,7 +42,7 @@ site:
 user:
   name: WBot-design
   site: "https://www.sterne.cc.cd"
-  avatar: /profile.png
+  avatar: https://backup.fukit.cn/autoupload/f/mz3rzcwtUlSMXPzIz5ippY12_FRYNb81z6UPhMWD8iI/20260525/w44H/806X812/%25E6%2588%25AA%25E5%25B1%258F2026-05-25%252016.43.12.png/webp
   sidebar:
     social:
       - href: "https://github.com/WBot-design/StarAcad_DND"

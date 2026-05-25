@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import {
   SITE_MENU,
@@ -15,9 +14,8 @@ const currentPath = Astro.url.pathname;
 <Card>
   <div class="relative p-4 flex flex-col">
     <div class="p-2 flex justify-center">
-      <Image
+      <img
         class="mask mask-circle"
-        format="webp"
         width={250}
         height={250}
         src={USER_AVATAR}
