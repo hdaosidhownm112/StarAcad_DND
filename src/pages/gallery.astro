@@ -1,16 +1,58 @@
 ---
 import { Icon } from "astro-icon/components";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const images = [
+  {
+    title: "赫尔法",
+    src: "https://backup.fukit.cn/autoupload/f/mz3rzcwtUlSMXPzIz5ippY12_FRYNb81z6UPhMWD8iI/20260524/UIjs/1448X1086/d84687c299a9f23416edc2edacf734e2.jpeg",
+  },
+  {
+    title: "法奇奥利",
+    src: "https://backup.fukit.cn/autoupload/f/mz3rzcwtUlSMXPzIz5ippY12_FRYNb81z6UPhMWD8iI/20260525/XyHS/1840X2800/11/%25E6%259C%25AA%25E5%2591%25BD%25E5%2590%258D%252025_202605242207_34734.png/webp",
+  },
+  {
+    title: "桃乐茜",
+    src: "https://backup.fukit.cn/autoupload/f/mz3rzcwtUlSMXPzIz5ippY12_FRYNb81z6UPhMWD8iI/20260524/ATmz/1465X1080/a43cc9ccc93026391dc1da3eebfbd7ab.jpeg/webp",
+  },
+];
 ---
 
 <BaseLayout title="图像资料">
   <div class="card bg-base-100 shadow-xl">
-    <div class="card-body items-center text-center py-16">
-      <Icon name="material-symbols:imagesmode-outline-rounded" class="w-16 h-16 text-base-content/30 mb-4" />
-      <h1 class="text-2xl font-bold mb-2">图像资料</h1>
-      <p class="text-base-content/60 max-w-md">
-        图像画廊即将上线，届时将展示星芒学院战役相关的角色立绘、地图与插画。
-      </p>
+    <div class="card-body">
+      <h1 class="text-2xl font-bold mb-6 flex items-center gap-2">
+        <Icon name="material-symbols:imagesmode-outline-rounded" class="w-6 h-6" />
+        <span>图像资料</span>
+      </h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          images.map((img) => (
+            <div class="card bg-base-200 shadow-lg overflow-hidden group cursor-pointer"
+                 onclick="this.querySelector('dialog')?.showModal()">
+              <figure class="aspect-[3/4] overflow-hidden">
+                <img
+                  src={img.src}
+                  alt={img.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </figure>
+              <div class="card-body p-4">
+                <h2 class="card-title text-lg">{img.title}</h2>
+              </div>
+              <dialog class="modal" onclick="event.target === this && this.close()">
+                <div class="modal-box max-w-4xl p-2 bg-transparent shadow-none">
+                  <form method="dialog">
+                    <button class="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 z-10">✕</button>
+                  </form>
+                  <img src={img.src} alt={img.title} class="w-full rounded-lg" />
+                </div>
+              </dialog>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
 </BaseLayout>
