@@ -1,5 +1,5 @@
 ---
-title: "谁都想变得可爱"
+title: "谁都想变得可爱~"
 number: 5
 category: "running"
 categoryLabel: "Running"
