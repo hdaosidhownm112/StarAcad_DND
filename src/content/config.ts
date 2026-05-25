@@ -49,4 +49,9 @@ const setting = defineCollection({
   }),
 });
 
-export const collections = { blog, works: chapter, mainstory: chapter, setting };
+export const collections = {
+  blog,
+  works: chapter,
+  mainstory: chapter,
+  setting,
+};
