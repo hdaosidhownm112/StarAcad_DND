@@ -2,7 +2,7 @@
 title: "Libeslied"
 number: 4
 category: "running"
-categoryLabel: "卷一 · Running"
+categoryLabel: "Running"
 pubDate: 2025-06-04
 ---
 

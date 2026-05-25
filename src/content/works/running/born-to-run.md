@@ -2,7 +2,7 @@
 title: "Born To Run"
 number: 1
 category: "running"
-categoryLabel: "卷一 · Running"
+categoryLabel: "Running"
 pubDate: 2025-06-01
 ---
 
