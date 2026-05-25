@@ -1,5 +1,5 @@
 ---
-title: "I'd Rather to Sailing"
+title: "I'd Rather Be Sailing"
 number: 2
 category: "running"
 categoryLabel: "Running"
