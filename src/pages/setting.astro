@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const allSettings = await getCollection("setting");
+const settings = import.meta.env.PROD
+  ? allSettings.filter((s) => !s.data.draft)
+  : allSettings;
+
+const sections = new Map<string, typeof settings>();
+for (const s of settings) {
+  const section = s.data.section || "其他";
+  if (!sections.has(section)) {
+    sections.set(section, []);
+  }
+  sections.get(section)!.push(s);
+}
+---
+
+<BaseLayout title="设定资料库">
+  <div class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h1 class="text-2xl font-bold mb-2 flex items-center gap-2">
+        <Icon name="material-symbols:menu-book-outline-rounded" class="w-6 h-6 text-primary" />
+        <span>设定资料库</span>
+      </h1>
+      <p class="text-base-content/60 mb-6">星芒学院战役世界设定与背景资料</p>
+
+      {
+        Array.from(sections.entries()).map(([section, items]) => (
+          <div class="mb-8">
+            <h2 class="text-lg font-bold mb-3 text-primary">{section}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {items.map((s) => (
+                <div class="card bg-base-200">
+                  <div class="card-body p-4">
+                    <h3 class="font-bold text-base">{s.data.title}</h3>
+                    {s.data.summary && (
+                      <p class="text-sm text-base-content/60 mt-1">{s.data.summary}</p>
+                    )}
+                    {s.data.tags && s.data.tags.length > 0 && (
+                      <div class="flex flex-wrap gap-1 mt-2">
+                        {s.data.tags.map((tag: string) => (
+                          <span class="badge badge-sm badge-outline">{tag}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+
+      {settings.length === 0 && (
+        <div class="text-center py-12 text-base-content/50">
+          <Icon name="material-symbols:menu-book-outline-rounded" class="w-12 h-12 mx-auto mb-3 opacity-30" />
+          <p>暂无设定资料</p>
+        </div>
+      )}
+    </div>
+  </div>
+</BaseLayout>

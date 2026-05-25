@@ -1,0 +1,111 @@
+---
+// 背景音乐播放器 — 浮动按钮，跨页面保持播放状态
+// 使用方法：在 BaseLayout 中引入此组件，设置 src 为音频文件路径
+// 示例: <MusicPlayer src="/music/bgm.mp3" title="背景音乐" />
+const { src = "/music/bgm.mp3", title = "背景音乐" } = Astro.props;
+---
+
+<div id="music-player" class="fixed bottom-4 right-4 z-50">
+  <button
+    id="music-toggle"
+    class="btn btn-circle btn-sm shadow-lg bg-base-100 border-base-300"
+    aria-label="播放/暂停背景音乐"
+    title={title}
+  >
+    <span id="music-icon-play" class="text-lg">🎵</span>
+    <span id="music-icon-pause" class="text-lg hidden">🔇</span>
+  </button>
+</div>
+
+<script>
+  const AUDIO_KEY = "music-player-paused";
+  const AUDIO_TIME_KEY = "music-player-time";
+  const AUDIO_SRC = import.meta.env.BASE_URL + "music/bgm.mp3".replace(/^\//, "");
+
+  function initMusic() {
+    let audio = document.querySelector<HTMLAudioElement>("#global-bgm");
+    if (!audio) {
+      audio = document.createElement("audio");
+      audio.id = "global-bgm";
+      audio.loop = true;
+      audio.preload = "auto";
+      audio.src = AUDIO_SRC;
+      document.body.appendChild(audio);
+    }
+
+    const btn = document.getElementById("music-toggle");
+    const iconPlay = document.getElementById("music-icon-play");
+    const iconPause = document.getElementById("music-icon-pause");
+
+    if (!btn || !iconPlay || !iconPause) return;
+
+    const wasPaused = localStorage.getItem(AUDIO_KEY) === "true";
+
+    function updateUI(paused: boolean) {
+      if (paused) {
+        iconPlay!.classList.add("hidden");
+        iconPause!.classList.remove("hidden");
+      } else {
+        iconPlay!.classList.remove("hidden");
+        iconPause!.classList.add("hidden");
+      }
+    }
+
+    updateUI(wasPaused);
+
+    const savedTime = localStorage.getItem(AUDIO_TIME_KEY);
+    if (savedTime) {
+      audio.currentTime = parseFloat(savedTime);
+    }
+
+    if (!wasPaused) {
+      audio.play().catch(() => {
+        // 浏览器自动播放策略可能阻止，显示为暂停状态
+        localStorage.setItem(AUDIO_KEY, "true");
+        updateUI(true);
+      });
+    }
+
+    btn.addEventListener("click", () => {
+      if (audio!.paused) {
+        audio!.play();
+        localStorage.setItem(AUDIO_KEY, "false");
+        updateUI(false);
+      } else {
+        audio!.pause();
+        localStorage.setItem(AUDIO_KEY, "true");
+        updateUI(true);
+      }
+    });
+
+    // 定期保存播放进度
+    setInterval(() => {
+      if (!audio!.paused) {
+        localStorage.setItem(AUDIO_TIME_KEY, String(audio!.currentTime));
+      }
+    }, 1000);
+
+    // 页面切换时保持播放
+    document.addEventListener("astro:after-swap", () => {
+      const currentAudio = document.querySelector<HTMLAudioElement>("#global-bgm");
+      const paused = localStorage.getItem(AUDIO_KEY) === "true";
+      if (currentAudio && !paused && currentAudio.paused) {
+        currentAudio.play().catch(() => {});
+      }
+    });
+  }
+
+  initMusic();
+</script>
+
+<style is:inline>
+  #music-toggle {
+    transition: transform 0.2s ease;
+  }
+  #music-toggle:hover {
+    transform: scale(1.1);
+  }
+  #music-toggle:active {
+    transform: scale(0.95);
+  }
+</style>

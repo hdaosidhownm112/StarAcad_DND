@@ -1,0 +1,72 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import MainCard from "@/components/MainCard.astro";
+
+export async function getStaticPaths() {
+  const works = await getCollection("works");
+  return works.map((w) => ({
+    params: { slug: w.slug },
+    props: { work: w },
+  }));
+}
+
+interface Props {
+  work: CollectionEntry<"works">;
+}
+
+const { work } = Astro.props;
+const { Content, headings } = await work.render();
+
+const allWorks = await getCollection("works");
+const siblings = allWorks
+  .filter((w) => w.data.category === work.data.category)
+  .sort((a, b) => a.data.number - b.data.number);
+
+const currentIdx = siblings.findIndex((w) => w.slug === work.slug);
+const prev = currentIdx > 0 ? siblings[currentIdx - 1] : null;
+const next = currentIdx < siblings.length - 1 ? siblings[currentIdx + 1] : null;
+---
+
+<BaseLayout
+  title={work.data.title}
+  description={`${work.data.categoryLabel || work.data.category} · 第 ${work.data.number} 章`}
+  headings={headings}
+  showTOC={true}
+>
+  <MainCard
+    title={work.data.title}
+    description={`${work.data.categoryLabel || work.data.category} · 第 ${work.data.number} 章`}
+    textOverlay={String(work.data.number).padStart(2, "0")}
+  >
+    <div class="prose max-w-none prose-headings:scroll-mt-20 prose-img:rounded-xl prose-img:mx-auto">
+      <Content />
+    </div>
+
+    <div class="flex justify-between mt-8 pt-6 border-t border-base-300">
+      {prev ? (
+        <a href={`/works/${prev.slug}`} class="btn btn-ghost gap-2">
+          <Icon name="material-symbols:arrow-back-rounded" class="w-5 h-5" />
+          <div class="text-left">
+            <div class="text-xs text-base-content/50">上一章</div>
+            <div class="text-sm">{prev.data.title}</div>
+          </div>
+        </a>
+      ) : (
+        <div />
+      )}
+      {next ? (
+        <a href={`/works/${next.slug}`} class="btn btn-ghost gap-2">
+          <div class="text-right">
+            <div class="text-xs text-base-content/50">下一章</div>
+            <div class="text-sm">{next.data.title}</div>
+          </div>
+          <Icon name="material-symbols:arrow-forward-rounded" class="w-5 h-5" />
+        </a>
+      ) : (
+        <div />
+      )}
+    </div>
+  </MainCard>
+</BaseLayout>

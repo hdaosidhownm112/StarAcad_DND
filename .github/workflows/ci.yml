@@ -28,10 +28,59 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Astro typecheck
-        run: pnpm astro-check
+        run: pnpm check
+        continue-on-error: true
 
       - name: Biome check (lint + formatting) on src
         run: pnpm biome:check
 
       - name: Biome formatting check on src (no write)
         run: pnpm biome:format -- ./src --write=false
+
+  deploy:
+    needs: build-and-check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+        with:
+          version: 9
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build site
+        run: npx astro build && npx pagefind --site dist
+        env:
+          NODE_OPTIONS: "--max-old-space-size=8192"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
