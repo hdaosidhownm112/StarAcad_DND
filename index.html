@@ -8,54 +8,72 @@
 <title>星芒学院 · 资料馆</title>
 <!--
   ============================================================
+<!--
+  ═══════════════════════════════════════════════════════════════
   星芒学院资料馆 — 互动式阅读与资料管理站点
-  ============================================================
+  ═══════════════════════════════════════════════════════════════
 
-  整体架构
-  ──────────────────────────────────────────────
-  本页面是一个四页签单页应用（SPA），包含：
-    1. 小作文合集  — 角色相关文学片段，沉浸式阅读体验
-    2. 主线剧情    — 战役主线剧情章节，沉浸式阅读体验
-    3. 设定资料库  — 星芒学院战役世界观设定、规则、背景资料
-    4. 图像资料    — 角色立绘、场景图、地图等视觉素材画廊
+  本文件 = 纯 HTML + CSS + JS，零依赖，浏览器直接打开。
+  深色星空主题，响应式布局，适配桌面 / 平板 / 手机。
 
-  文件结构（相对本文件所在目录）
-  ──────────────────────────────────────────────
-    index.html           本文件（前端入口）
-    打开小作文合集.command  macOS 双击启动器
-    data/                未来可存放 JSON / Markdown 数据文件
-                          目前所有文本内嵌于本 HTML，方便单文件分发
-    图片使用图床外链，无需本地存储
+  ── 四个页签（单页应用 SPA）──────────────────────────
+    1. 小作文合集  — 角色文学片段，沉浸式阅读
+    2. 主线剧情    — 战役主线章节，沉浸式阅读
+    3. 设定资料库  — 世界观、角色、装备等卡片式资料
+    4. 图像资料    — 立绘、场景图等画廊 + 灯箱
 
-  技术栈
-  ──────────────────────────────────────────────
-    纯 HTML + CSS + JS，零依赖，可直接在浏览器中打开。
-    深色星空主题，响应式布局，适配桌面 / 平板 / 手机。
+  ── 文件内部代码分区（按行号可快速定位）────────────
+    CSS ———— 行 ~60–640
+    HTML —— 行 ~640–1860
+    JS  —— 行 ~1860–文件末尾
 
-  角色名统一规范（请沿用）
-  ──────────────────────────────────────────────
-    法齐奥利 = 主角，阿斯莫 → 亡灵 → 转生娇小身躯
-    赫尔法   = 精灵德鲁伊，狼形态，法齐奥利的青梅竹马
-    桃乐茜   = 队友之一
-    艾瑟莉亚 = 队友之一
-    罗文     = 队友之一
-    艾琳娜   = NPC，被冒险者一行人救回
+  ── 角色名统一规范（请沿用）─────────────────────────
+    法齐奥利  = 主角，阿斯莫 → 亡灵 → 转生娇小身躯
+    赫尔法    = 精灵德鲁伊，狼形态，法齐奥利的青梅竹马
+    桃乐茜    = 队友之一
+    艾瑟莉亚  = 队友之一
+    罗文      = 队友之一
+    艾琳娜    = NPC，被冒险者一行人救回
 
-  如需新增小作文
-  ──────────────────────────────────────────────
-    1. 在 <article class="chapter" id="新章节ID"> 中按现有格式撰写
-    2. 在目录 <nav id="toc-nav"> 中对应一级目录下添加 <a> 链接
-       如需新增一级目录，添加 <span class="toc-l1">卷名</span>
-    3. 章节标题用 <h1 class="chapter-title">
-    4. 正文每段用 <p> 包裹，段首自动缩进两字符
-    5. 角色名用 <span class="char-helfa"> / <span class="char-faziole"> 高亮
-    6. 地名用 <span class="char-place"> 高亮
+  ── 如何新增小作文 / 主线章节 ──────────────────────
+    文件中已内置大量「隐藏占位模板」，每个占位包含：
+      - 目录项（TOC <a> 链接，带 style="display:none"）
+      - 对应的 <article class="chapter"> 正文区（带 style="display:none"）
 
-  ============================================================
+    新增步骤（三步）：
+      1. 在目录中找到目标占位 <a>，删除 style="display:none"，改标题
+      2. 在阅读区找到对应 id 的 <article>，删除 style="display:none"，填入正文
+      3. 保存，浏览器刷新即可
+
+    角色高亮 class：
+      <span class="char-helfa">   → 赫尔法（绿色）
+      <span class="char-faziole"> → 法齐奥利（金色）
+      <span class="char-place">   → 地名（蓝色）
+      <span class="char-taoluoxi">→ 桃乐茜（粉色）
+
+    图片使用图床外链，无需本地存储。
+
+  ═══════════════════════════════════════════════════════════════
 -->
 <style>
+
+  /* ───────────────────────────────────────────────
+     CSS 目录
+     1.  变量 & 基础重置
+     2.  星空画布
+     3.  顶部导航栏
+     4.  进度条
+     5.  主内容区 & 页签面板
+     6.  阅读视图（小作文合集 / 主线剧情共用）
+     7.  设定资料库
+     8.  图像资料
+     9.  灯箱
+     10. 回到顶部
+     11. 响应式
+     ─────────────────────────────────────────────── */
+
   /* ============================================================
-     CSS 变量 & 基础重置
+     1. CSS 变量 & 基础重置
      ============================================================ */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -97,7 +115,7 @@
   }
 
   /* ============================================================
-     星空画布（所有页签共享背景）
+     2. 星空画布（所有页签共享背景）
      ============================================================ */
   #stars {
     position: fixed;
@@ -107,7 +125,7 @@
   }
 
   /* ============================================================
-     顶部导航栏
+     3. 顶部导航栏
      ============================================================ */
   #top-nav {
     position: sticky;
@@ -176,7 +194,7 @@
   }
 
   /* ============================================================
-     进度条
+     4. 进度条
      ============================================================ */
   #progress-bar {
     position: fixed;
@@ -190,7 +208,7 @@
   }
 
   /* ============================================================
-     主内容区 & 页签面板
+     5. 主内容区 & 页签面板
      ============================================================ */
   #main {
     position: relative;
@@ -212,7 +230,7 @@
   }
 
   /* ============================================================
-     面板一：小作文合集（阅读视图）
+     6a. 阅读视图 — 侧边目录（小作文合集 / 主线剧情共用）
      ============================================================ */
   .reading-layout {
     display: flex;
@@ -359,7 +377,7 @@
   }
 
   /* ============================================================
-     面板二：设定资料库
+     7. 设定资料库
      ============================================================ */
   .setting-section {
     margin-bottom: 3rem;
@@ -439,7 +457,7 @@
   .empty-slot .icon { font-size: 2rem; margin-bottom: 0.5rem; }
 
   /* ============================================================
-     面板三：图像资料
+     8. 图像资料
      ============================================================ */
   .gallery-intro {
     background: var(--surface);
@@ -546,7 +564,7 @@
   }
 
   /* ============================================================
-     灯箱（Lightbox）
+     9. 灯箱（Lightbox）
      ============================================================ */
   #lightbox {
     display: none;
@@ -578,7 +596,7 @@
   }
 
   /* ============================================================
-     回到顶部
+     10. 回到顶部
      ============================================================ */
   #back-to-top {
     position: fixed;
@@ -607,7 +625,7 @@
   #back-to-top:hover { background: rgba(212,165,116,0.15); }
 
   /* ============================================================
-     响应式
+     11. 响应式
      ============================================================ */
   @media (max-width: 860px) {
     #top-nav { padding: 0 0.75rem; }
@@ -698,6 +716,44 @@
         <a href="#ashes-chronicle">灰烬编年</a>
         <span class="toc-l1">某牧师日志</span>
         <a href="#moon-is-beautiful">月亮很好看</a>
+
+        <!-- ═══════════════════════════════════════════════════
+          以下为隐藏占位目录项
+          使用：删除 style="display:none"，改为你的标题和 href
+          ═══════════════════════════════════════════════════ -->
+
+        <!-- 卷一 · Running（续） -->
+        <a href="#works-placeholder-r5" style="display:none">Running · 第五章 [占位]</a>
+        <a href="#works-placeholder-r6" style="display:none">Running · 第六章 [占位]</a>
+        <a href="#works-placeholder-r7" style="display:none">Running · 第七章 [占位]</a>
+        <a href="#works-placeholder-r8" style="display:none">Running · 第八章 [占位]</a>
+        <a href="#works-placeholder-r9" style="display:none">Running · 第九章 [占位]</a>
+        <a href="#works-placeholder-r10" style="display:none">Running · 第十章 [占位]</a>
+
+        <!-- 卷二 · [待定] -->
+        <span class="toc-l1" style="display:none">卷二 · [新卷名待定]</span>
+        <a href="#works-placeholder-v2c1" style="display:none">[新卷] 第一章 [占位]</a>
+        <a href="#works-placeholder-v2c2" style="display:none">[新卷] 第二章 [占位]</a>
+        <a href="#works-placeholder-v2c3" style="display:none">[新卷] 第三章 [占位]</a>
+        <a href="#works-placeholder-v2c4" style="display:none">[新卷] 第四章 [占位]</a>
+        <a href="#works-placeholder-v2c5" style="display:none">[新卷] 第五章 [占位]</a>
+
+        <!-- 夜语兄妹轶事录（续） -->
+        <a href="#works-placeholder-ny3" style="display:none">夜语兄妹 · 三 [占位]</a>
+        <a href="#works-placeholder-ny4" style="display:none">夜语兄妹 · 四 [占位]</a>
+        <a href="#works-placeholder-ny5" style="display:none">夜语兄妹 · 五 [占位]</a>
+
+        <!-- 某牧师日志（续） -->
+        <a href="#works-placeholder-ms2" style="display:none">牧师日志 · 二 [占位]</a>
+        <a href="#works-placeholder-ms3" style="display:none">牧师日志 · 三 [占位]</a>
+        <a href="#works-placeholder-ms4" style="display:none">牧师日志 · 四 [占位]</a>
+        <a href="#works-placeholder-ms5" style="display:none">牧师日志 · 五 [占位]</a>
+
+        <!-- 新类目 -->
+        <span class="toc-l1" style="display:none">[新类目待定]</span>
+        <a href="#works-placeholder-new1" style="display:none">[新类目] 第一章 [占位]</a>
+        <a href="#works-placeholder-new2" style="display:none">[新类目] 第二章 [占位]</a>
+        <a href="#works-placeholder-new3" style="display:none">[新类目] 第三章 [占位]</a>
       </nav>
     </aside>
 
@@ -1130,6 +1186,308 @@
 
         <p><u>我想你了。</u></p>
       </article>
+
+      <!-- ═══════════════════════════════════════════════════════════
+        以下为隐藏占位章节模板（小作文合集）
+        每个占位 = 一个完整的 <article class="chapter">
+        使用：删除 style="display:none"，填入标题和正文
+        注意：id 必须与上方目录区中的 href 对应
+        ═══════════════════════════════════════════════════════════ -->
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：Running · 第五章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-r5" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">Running · 五</div>
+          <h1 class="chapter-title">Running · 第五章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：Running · 第六章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-r6" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">Running · 六</div>
+          <h1 class="chapter-title">Running · 第六章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：Running · 第七章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-r7" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">Running · 七</div>
+          <h1 class="chapter-title">Running · 第七章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：Running · 第八章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-r8" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">Running · 八</div>
+          <h1 class="chapter-title">Running · 第八章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：Running · 第九章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-r9" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">Running · 九</div>
+          <h1 class="chapter-title">Running · 第九章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：Running · 第十章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-r10" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">Running · 十</div>
+          <h1 class="chapter-title">Running · 第十章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：[新卷名] · 第一章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-v2c1" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">新卷 · 一</div>
+          <h1 class="chapter-title">[新卷名] · 第一章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：[新卷名] · 第二章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-v2c2" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">新卷 · 二</div>
+          <h1 class="chapter-title">[新卷名] · 第二章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：[新卷名] · 第三章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-v2c3" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">新卷 · 三</div>
+          <h1 class="chapter-title">[新卷名] · 第三章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：[新卷名] · 第四章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-v2c4" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">新卷 · 四</div>
+          <h1 class="chapter-title">[新卷名] · 第四章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：[新卷名] · 第五章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-v2c5" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">新卷 · 五</div>
+          <h1 class="chapter-title">[新卷名] · 第五章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：夜语兄妹 · 第三章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-ny3" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">夜语兄妹 · 三</div>
+          <h1 class="chapter-title">夜语兄妹 · 第三章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：夜语兄妹 · 第四章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-ny4" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">夜语兄妹 · 四</div>
+          <h1 class="chapter-title">夜语兄妹 · 第四章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：夜语兄妹 · 第五章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-ny5" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">夜语兄妹 · 五</div>
+          <h1 class="chapter-title">夜语兄妹 · 第五章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：牧师日志 · 第二章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-ms2" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">牧师日志 · 二</div>
+          <h1 class="chapter-title">牧师日志 · 第二章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：牧师日志 · 第三章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-ms3" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">牧师日志 · 三</div>
+          <h1 class="chapter-title">牧师日志 · 第三章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：牧师日志 · 第四章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-ms4" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">牧师日志 · 四</div>
+          <h1 class="chapter-title">牧师日志 · 第四章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：牧师日志 · 第五章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-ms5" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">牧师日志 · 五</div>
+          <h1 class="chapter-title">牧师日志 · 第五章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：[新类目] · 第一章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-new1" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">[新类目] · 一</div>
+          <h1 class="chapter-title">[新类目] · 第一章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：[新类目] · 第二章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-new2" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">[新类目] · 二</div>
+          <h1 class="chapter-title">[新类目] · 第二章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：[新类目] · 第三章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="works-placeholder-new3" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">[新类目] · 三</div>
+          <h1 class="chapter-title">[新类目] · 第三章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
     </div><!-- #reading-area -->
   </div><!-- #panel-works -->
 
@@ -1153,6 +1511,23 @@
         <a href="#lagel-and-docks">遗产与码头</a>
         <a href="#haunted-and-faceless">鬼屋与无面之神</a>
         <a href="#battle-and-rebirth">决战与新生</a>
+
+        <!-- ═══════════════════════════════════════════════════
+          以下为隐藏占位目录项（主线剧情）
+          使用：删除 style="display:none"，改为你的标题和 href
+          ═══════════════════════════════════════════════════ -->
+        <a href="#ms-placeholder-9"  style="display:none">主线 · 九   [占位]</a>
+        <a href="#ms-placeholder-10" style="display:none">主线 · 十   [占位]</a>
+        <a href="#ms-placeholder-11" style="display:none">主线 · 十一 [占位]</a>
+        <a href="#ms-placeholder-12" style="display:none">主线 · 十二 [占位]</a>
+        <a href="#ms-placeholder-13" style="display:none">主线 · 十三 [占位]</a>
+        <a href="#ms-placeholder-14" style="display:none">主线 · 十四 [占位]</a>
+        <a href="#ms-placeholder-15" style="display:none">主线 · 十五 [占位]</a>
+        <a href="#ms-placeholder-16" style="display:none">主线 · 十六 [占位]</a>
+        <a href="#ms-placeholder-17" style="display:none">主线 · 十七 [占位]</a>
+        <a href="#ms-placeholder-18" style="display:none">主线 · 十八 [占位]</a>
+        <a href="#ms-placeholder-19" style="display:none">主线 · 十九 [占位]</a>
+        <a href="#ms-placeholder-20" style="display:none">主线 · 二十 [占位]</a>
       </nav>
     </aside>
 
@@ -1264,6 +1639,180 @@
 
         <p>经历了这一切，学院百废待兴。魔法花园有待建设，蜥蜴人沼泽营地需要发展，新的冒险故事正在这片土地上静静地等待着下一次起笔。</p>
       </article>
+
+      <!-- ═══════════════════════════════════════════════════════════
+        以下为隐藏占位章节模板（主线剧情）
+        使用：删除 style="display:none"，填入标题和正文
+        ═══════════════════════════════════════════════════════════ -->
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第9章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-9" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 9</div>
+          <h1 class="chapter-title">主线剧情 · 第9章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第10章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-10" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 10</div>
+          <h1 class="chapter-title">主线剧情 · 第10章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第11章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-11" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 11</div>
+          <h1 class="chapter-title">主线剧情 · 第11章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第12章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-12" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 12</div>
+          <h1 class="chapter-title">主线剧情 · 第12章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第13章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-13" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 13</div>
+          <h1 class="chapter-title">主线剧情 · 第13章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第14章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-14" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 14</div>
+          <h1 class="chapter-title">主线剧情 · 第14章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第15章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-15" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 15</div>
+          <h1 class="chapter-title">主线剧情 · 第15章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第16章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-16" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 16</div>
+          <h1 class="chapter-title">主线剧情 · 第16章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第17章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-17" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 17</div>
+          <h1 class="chapter-title">主线剧情 · 第17章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第18章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-18" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 18</div>
+          <h1 class="chapter-title">主线剧情 · 第18章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第19章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-19" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 19</div>
+          <h1 class="chapter-title">主线剧情 · 第19章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
+      <!-- ═══════════════════════════════════════════════════
+        占位：主线剧情 · 第20章 [占位]
+        使用：删除下行 style="display:none"，填入内容
+        ═══════════════════════════════════════════════════ -->
+      <article class="chapter" id="ms-placeholder-20" style="display:none">
+        <header class="chapter-header">
+          <div class="chapter-number">主线 · 20</div>
+          <h1 class="chapter-title">主线剧情 · 第20章 [占位]</h1>
+        </header>
+        <p>[在此撰写正文。角色名高亮见文件头部说明。每段用 &lt;p&gt; 包裹。]</p>
+        <p>[第二段示例 — 可以继续添加更多段落。]</p>
+        <div class="scene-divider">* * *</div>
+      </article>
+
     </div><!-- #reading-area-ms -->
   </div><!-- #panel-mainstory -->
 
@@ -1859,9 +2408,24 @@
      JavaScript
      ============================================================ -->
 <script>
+
+  /* ───────────────────────────────────────────────
+     JS 目录
+     1. 星空粒子动画
+     2. 页签切换
+     3. 进度条
+     4. 目录高亮
+     5. 回到顶部按钮
+     6. 合并滚动处理（节流）
+     7. 移动端目录抽屉
+     8. 图片灯箱
+     9. 键盘导航
+     10. 初始化
+     ─────────────────────────────────────────────── */
+
 (function() {
   /* ============================================================
-     星空粒子动画
+     1. 星空粒子动画
      ============================================================ */
   const canvas = document.getElementById('stars');
   const ctx = canvas.getContext('2d');
@@ -1909,7 +2473,7 @@
   window.addEventListener('resize', initStarfield);
 
   /* ============================================================
-     页签切换
+     2. 页签切换
      ============================================================ */
   const tabs = document.querySelectorAll('.nav-tab');
   const panels = document.querySelectorAll('.panel');
@@ -1944,7 +2508,7 @@
   }
 
   /* ============================================================
-     进度条（仅小作文阅读面板有效）
+     3. 进度条（仅阅读面板有效）
      ============================================================ */
   const progressBar = document.getElementById('progress-bar');
   function updateProgress() {
@@ -1959,7 +2523,7 @@
   }
 
   /* ============================================================
-     目录高亮（小作文 / 主线剧情面板）
+     4. 目录高亮（小作文 / 主线剧情面板）
      ============================================================ */
   const chapters = document.querySelectorAll('.chapter');
 
@@ -1997,7 +2561,7 @@
   }
 
   /* ============================================================
-     回到顶部按钮
+     5. 回到顶部按钮
      ============================================================ */
   const backBtn = document.getElementById('back-to-top');
   function updateBackToTop() {
@@ -2008,7 +2572,7 @@
   });
 
   /* ============================================================
-     合并滚动处理（节流）
+     6. 合并滚动处理（节流）
      ============================================================ */
   let ticking = false;
   function onScroll() {
@@ -2025,7 +2589,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ============================================================
-     移动端目录抽屉（小作文 / 主线剧情面板）
+     7. 移动端目录抽屉（小作文 / 主线剧情面板）
      ============================================================ */
   function getActiveToc() {
     const ap = document.querySelector('.panel.active');
@@ -2086,7 +2650,7 @@
   });
 
   /* ============================================================
-     图片灯箱
+     8. 图片灯箱
      ============================================================ */
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = lightbox.querySelector('img');
@@ -2115,7 +2679,7 @@
   });
 
   /* ============================================================
-     键盘导航
+     9. 键盘导航
      ============================================================ */
   document.addEventListener('keydown', function(e) {
     // Esc 关闭一切弹层
@@ -2150,7 +2714,7 @@
   });
 
   /* ============================================================
-     初始化
+     10. 初始化
      ============================================================ */
   initStarfield();
   updateProgress();
