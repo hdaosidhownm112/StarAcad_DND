@@ -44,6 +44,7 @@ const setting = defineCollection({
     section: z.string().optional(),
     tags: z.array(z.string()).optional().default([]),
     summary: z.string().optional(),
+    image: z.string().optional(),
     pubDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
   }),

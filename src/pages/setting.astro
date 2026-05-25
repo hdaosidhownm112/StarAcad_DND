@@ -34,6 +34,11 @@ for (const s of settings) {
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               {items.map((s) => (
                 <div class="card bg-base-200">
+                  {s.data.image && (
+                    <figure class="aspect-video overflow-hidden">
+                      <img src={s.data.image} alt={s.data.title} loading="lazy" class="w-full h-full object-cover" />
+                    </figure>
+                  )}
                   <div class="card-body p-4">
                     <h3 class="font-bold text-base">{s.data.title}</h3>
                     {s.data.summary && (
