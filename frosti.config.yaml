@@ -3,7 +3,7 @@ site:
   tab: 星芒学院
   title: 💫 星芒学院 · 资料馆
   description: 星芒学院 D&D 战役资料馆 — 小作文、主线剧情、设定资料、图像画廊
-  language: zh-CN
+  language: zh
   favicon: /favicon.ico
   theme:
     light: winter
