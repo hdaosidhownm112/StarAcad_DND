@@ -31,52 +31,79 @@ export http_proxy=http://127.0.0.1:47721
 export all_proxy=socks5://127.0.0.1:47721
 ```
 
-## 文章结构
+## 文章结构（完整）
 
 ```
 src/content/
-├── works/                  # 小作文合集
-│   ├── running/            #   卷一 · Running
-│   │   ├── born-to-run.md
-│   │   └── ...
-│   ├── 夜语兄妹轶事录/      #
-│   │   ├── tongue-pact.md
-│   │   └── ashes-chronicle.md
-│   └── 某牧师日志/          #
-│       └── moon-is-beautiful.md
-├── mainstory/              # 主线剧情
+├── config.ts               # 集合定义（blog / works / mainstory / setting）
+├── blog/                    # 博客文章（blog schema）
+├── works/                  # 小作文合集（chapter schema）
+│   ├── running/            #   Running — 法齐奥利 & 赫尔法
+│   │   ├── born-to-run.md          # 1
+│   │   ├── id-rather-to-sailing.md # 2
+│   │   ├── ninfa.md                # 3
+│   │   ├── libeslied.md            # 4
+│   │   ├── everyone-wants-to-be-cute.md  # 5
+│   │   └── romanza-andaluza-1.md   # 6  Romanza Andaluza（1）
+│   ├── 星间的德鲁伊/        #   星间的德鲁伊（stardruid）
+│   │   ├── 回信.md                  # 1
+│   │   └── 二十年.md                # 2
+│   ├── 某牧师日志/          #   某牧师日志（priest-diary）
+│   │   └── moon-is-beautiful.md     # 1
+│   └── 夜语兄妹轶事录/      #   夜语兄妹轶事录（ny）
+│       ├── tongue-pact.md           # 1
+│       └── ashes-chronicle.md       # 2
+├── mainstory/              # 主线剧情（chapter schema）
 │   ├── stars-beginning.md
-│   └── ...
-└── setting/                # 设定资料库（待填充）
+│   ├── hills-old-home.md
+│   ├── lagel-and-docks.md
+│   ├── haunted-and-faceless.md
+│   ├── underdark-rescue.md
+│   ├── sea-breeze-glowbees.md
+│   ├── arena-and-oak.md
+│   └── battle-and-rebirth.md
+└── setting/                # 设定资料库（setting schema）
+    └── starspire-panorama.md
 ```
 
-所有文章使用同一 frontmatter 格式（`src/content/config.ts` 中定义的 `chapter` schema）。
+**已注册 category 及其 label：**
+
+| category 目录              | category ID          | categoryLabel      |
+|---------------------------|---------------------|--------------------|
+| `running/`                | `running`           | `Running`          |
+| `星间的德鲁伊/`            | `stardruid`         | `星间的德鲁伊`      |
+| `某牧师日志/`              | `priest-diary`      | `某牧师日志`        |
+| `夜语兄妹轶事录/`          | `ny`                | `夜语兄妹轶事录`    |
+
+works 页面（`src/pages/works.astro`）按 `category` 分组、按 `number` 升序排列，Map 插入顺序决定分类先后。
 
 ## 常见操作
 
-### 新增小作文
+### 新增小作文（works 系列）
 
-在 `src/content/works/<分类目录>/` 下新建 `.md` 文件：
+**如果是已有系列（如 Running）新增章节：** 在对应目录下新建 `.md`，`number` 递增即可。
+
+**如果是全新系列：** 在 `src/content/works/` 下新建目录，然后创建 `.md` 文件：
 
 ```md
 ---
 title: "文章标题"
-number: 5
-category: "running"
-categoryLabel: "卷一 · Running"
-pubDate: 2025-09-01
-draft: false
+number: 1
+category: "<slug>"
+categoryLabel: "<显示名称>"
+pubDate: YYYY-MM-DD
 ---
 
-正文内容。段落之间空一行即可。
-
-无需手写任何 HTML 标签。
+正文内容。段落之间空一行。
 ```
 
-- `category`：分类 ID（`running` / `ny` / `priest-diary`）
-- `categoryLabel`：侧边栏和文章卡片上显示的类目名
-- `number`：在类目内的排序号
-- `draft: true` 则仅本地可见，不发布
+- `category`：分类 ID，用作 URL 路径段（建议英文小写 + 连字符）
+- `categoryLabel`：页面标题和侧边栏显示名（可用中文）
+- `number`：类目内排序号，从 1 开始
+- `pubDate`：发布日期，决定博客首页是否展示
+- `draft: true`（可选）则仅本地可见，不发布
+
+**目录名和 category ID 没有强制关联**（例如 `夜语兄妹轶事录/` 目录下文件 `category: "ny"`），但建议保持一致以便维护。
 
 ### 新增主线剧情
 
